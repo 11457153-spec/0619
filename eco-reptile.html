@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爬蟲類動物 - 高榮731埤塘資料庫</title>
+</head>
+<body>
+<header>
+    <h1><a href="index.html" style="color: white; text-decoration: none;">高榮731埤塘資料庫</a></h1>
+</header>
+<main>
+    <div class="content-box">
+        <a href="index.html" style="display: inline-block; margin-bottom: 1.5rem; color: #2e5a44; text-decoration: none; font-weight: bold;">← 返回首頁</a>
+        <div class="overlay-header" style="margin-right: 0;">
+            <h2>🦎 爬蟲類動物</h2>
+            <span class="overlay-author">編輯者：蔡益豪</span>
+        </div>
+        <div class="overlay-body">
+            <p>常見的有台灣草蜥、草花蛇與赤尾青竹絲等。蛇類在埤塘生態系中扮演了高階掠食者角色，雖會捕食兩棲類，但也是維持自然界生態平衡與物種數量的天然推手。</p>
+            
+            <div class="image-gallery">
+                <div class="gallery-item" onclick="openOverlay(1)">
+                    <img src="6565.jpg" alt="台灣草蜥">
+                    <div class="gallery-item-caption">台灣草蜥</div>
+                </div>
+                <div class="gallery-item" onclick="openOverlay(2)">
+                    <img src="7979.jpg" alt="草花蛇">
+                    <div class="gallery-item-caption">草花蛇</div>
+                </div>
+                <div class="gallery-item" onclick="openOverlay(3)">
+                    <img src="6969.jpg" alt="赤尾青竹絲">
+                    <div class="gallery-item-caption">赤尾青竹絲</div>
+                </div>
+            </div>
+            
+            <div class="overlay" id="overlay">
+                <div class="overlay-content">
+                    <span class="close-overlay" onclick="closeOverlay()">&times;</span>
+                    <div class="overlay-image-container">
+                        <img src="" alt="" id="overlay-image">
+                    </div>
+                    <div class="overlay-info">
+                        <h3 id="overlay-title"></h3>
+                        <p id="overlay-description"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<footer>
+    <p>&copy; 2026 高榮731埤塘資料庫. 保留所有權利。</p>
+</footer>
+
+<script>
+    const images = [
+        {
+            src: '6565.jpg',
+            alt: '台灣草蜥',
+            title: '台灣草蜥',
+            description: '體型細長，背部呈褐色或灰褐色，有黃綠色縱紋。常見於草叢或灌木叢中，主要捕食昆蟲。'
+        },
+        {
+            src: '7979.jpg',
+            alt: '草花蛇',
+            title: '草花蛇',
+            description: '無毒蛇類，體色多變，常见為黃褐色或灰褐色，有網狀或菱形斑紋。棲息於農田、埤塘附近，以蛙類為主食。'
+        },
+        {
+            src: '6969.jpg',
+            alt: '赤尾青竹絲',
+            title: '赤尾青竹絲',
+            description: '劇毒蛇類，體色鮮綠，尾部呈紅色。常見於竹林、樹林，夜間活動，以鼠類、鳥類、蛙類為食。'
+        }
+    ];
+
+    function openOverlay(id) {
+        const index = id - 1;
+        const image = images[index];
+        const overlay = document.getElementById('overlay');
+        const overlayImage = document.getElementById('overlay-image');
+        const overlayTitle = document.getElementById('overlay-title');
+        const overlayDescription = document.getElementById('overlay-description');
+
+        overlayImage.src = image.src;
+        overlayImage.alt = image.alt;
+        overlayTitle.textContent = image.title;
+        overlayDescription.textContent = image.description;
+        overlay.style.display = 'block';
+    }
+
+    function closeOverlay() {
+        document.getElementById('overlay').style.display = 'none';
+    }
+
+    // 新增 1：點擊黑底（空白處）自動收回
+    window.onclick = function(event) {
+        const overlay = document.getElementById('overlay');
+        if (event.target === overlay) {
+            closeOverlay();
+        }
+    }
+
+    // 新增 2：按下鍵盤 Esc 鍵自動收回
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeOverlay();
+        }
+    });
+</script>
+</body>
+</html>

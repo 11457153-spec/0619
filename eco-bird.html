@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>埤塘鳥類生態 - 高榮731埤塘資料庫</title>
+    <style>
+        /* 圖片集網格樣式 */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            cursor: pointer;
+            text-align: center;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 8px;
+            background: #f9f9f9;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .gallery-item p {
+            margin: 0.5rem 0 0 0;
+            font-size: 0.95rem;
+            color: #333;
+            font-weight: bold;
+        }
+
+        /* Overlay 燈箱基礎樣式 */
+        .lightbox-overlay {
+            display: none; /* 預設隱藏 */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        /* 當 URL hash 匹配到對應 ID 時顯示 Overlay */
+        .lightbox-overlay:target {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 85%;
+            max-height: 85%;
+            text-align: center;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 65vh;
+            border: 3px solid white;
+            border-radius: 4px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-caption {
+            color: white;
+            margin-top: 15px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: left;
+        }
+
+        /* 關閉按鈕 */
+        .close-btn {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover {
+            color: #ff6b6b;
+        }
+
+        /* 點擊大圖任意處也可以關閉（透過滿版隱形超連結） */
+        .lightbox-bg-close {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1><a href="index.html" style="color: white; text-decoration: none;">高榮731埤塘資料庫</a></h1>
+</header>
+<main>
+    <div class="content-box">
+        <a href="index.html" style="display: inline-block; margin-bottom: 1.5rem; color: #2e5a44; text-decoration: none; font-weight: bold;">← 返回首頁</a>
+        <div class="overlay-header" style="margin-right: 0;">
+            <h2>🐦 埤塘鳥類生態</h2>
+            <span class="overlay-author">編輯者：蔡益豪</span>
+        </div>
+        <div class="overlay-body">
+            <p>在這裡常年可見到紅冠水雞、白腹秧雞在挺水植物叢中穿梭覓食，翠鳥則會停棲在水邊枯枝上伺機捕食小魚。過境期間也有大白鷺、小白鷺前來暫棲，豐富的鳥類為此一小巧的生態系增添了活力。</p>
+            
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 2rem 0;">
+            
+            <h3>📸 埤塘鳥類相簿</h3>
+            <div class="gallery-grid">
+                <a href="#img1" style="text-decoration: none; color: inherit;">
+                    <div class="gallery-item">
+                        <img src="1125.jpg" alt="紅冠水雞">
+                        <p>紅冠水雞</p>
+                    </div>
+                </a>
+
+                <a href="#img2" style="text-decoration: none; color: inherit;">
+                    <div class="gallery-item">
+                        <img src="3200.jpg" alt="白腹秧雞">
+                        <p>白腹秧雞</p>
+                    </div>
+                </a>
+
+                <a href="#img3" style="text-decoration: none; color: inherit;">
+                    <div class="gallery-item">
+                        <img src="6935.jpg" alt="翠鳥">
+                        <p>翠鳥</p>
+                    </div>
+                </a>
+
+                <a href="#img4" style="text-decoration: none; color: inherit;">
+                    <div class="gallery-item">
+                        <img src="5623.jpg" alt="大白鷺">
+                        <p>大白鷺</p>
+                    </div>
+                </a>
+
+                <a href="#img5" style="text-decoration: none; color: inherit;">
+                    <div class="gallery-item">
+                        <img src="5566.jpg" alt="小白鷺">
+                        <p>小白鷺</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div id="img1" class="lightbox-overlay">
+    <a href="#/" class="lightbox-bg-close"></a>
+    <div class="lightbox-content">
+        <a href="#/" class="close-btn">&times;</a>
+        <img src="1125.jpg" alt="紅冠水雞 大圖">
+        <div class="lightbox-caption">
+            <strong>秧雞科 / 紅冠水雞</strong><br>
+            全身羽毛呈黑色，喙部為鮮豔的紅色且尖端帶有黃色，十分容易辨識。牠們腳趾修長，沒有蹼卻極擅長游水，常在埤塘的挺水植物與草叢間穿梭，以水生昆蟲、植物嫩芽或小魚蝦為食。
+        </div>
+    </div>
+</div>
+
+<div id="img2" class="lightbox-overlay">
+    <a href="#/" class="lightbox-bg-close"></a>
+    <div class="lightbox-content">
+        <a href="#/" class="close-btn">&times;</a>
+        <img src="3200.jpg" alt="白腹秧雞 大圖">
+        <div class="lightbox-caption">
+            <strong>秧雞科 / 白腹秧雞</strong><br>
+            身體大部為灰黑色，但臉部、頸部至腹部為純白色，對比強烈。個性較為害羞，常在清晨或黃昏時於埤塘邊緣的草叢覓食。其叫聲極為響亮，常發出神似「苦惡、苦惡」的連續重複鳴叫。
+        </div>
+    </div>
+</div>
+
+<div id="img3" class="lightbox-overlay">
+    <a href="#/" class="lightbox-bg-close"></a>
+    <div class="lightbox-content">
+        <a href="#/" class="close-btn">&times;</a>
+        <img src="6935.jpg" alt="翠鳥 大圖">
+        <div class="lightbox-caption">
+            <strong>翠鳥科 / 翠鳥</strong><br>
+            擁有極為鮮豔的藍色背羽和橘色腹羽，並有著長而尖直的喙，素有「魚狗」或「翡翠」之稱。常靜靜停棲在水邊的枯枝或欄杆上，一旦發現獵物便會以極快的速度俯衝入水捕捉小魚，動作敏捷。
+        </div>
+    </div>
+</div>
+
+<div id="img4" class="lightbox-overlay">
+    <a href="#/" class="lightbox-bg-close"></a>
+    <div class="lightbox-content">
+        <a href="#/" class="close-btn">&times;</a>
+        <img src="5623.jpg" alt="大白鷺 大圖">
+        <div class="lightbox-caption">
+            <strong>鷺科 / 大白鷺</strong><br>
+            屬於體型高大的冬候鳥，全身雪白，擁有極長且呈S型的頸部，繁殖期時背部會長出美麗的絲狀飾羽。在台灣主要為過境鳥或冬候鳥，常在埤塘、濕地的淺水區緩慢漫步，伺機伸出長頸捕捉魚類。
+        </div>
+    </div>
+</div>
+
+<div id="img5" class="lightbox-overlay">
+    <a href="#/" class="lightbox-bg-close"></a>
+    <div class="lightbox-content">
+        <a href="#/" class="close-btn">&times;</a>
+        <img src="5566.jpg" alt="小白鷺 大圖">
+        <div class="lightbox-caption">
+            <strong>鷺科 / 小白鷺</strong><br>
+            是台灣極為常見的留鳥。體長約 56 至 61 公分，終年全身雪白，最大特徵是「黑嘴、黑腳、黃腳趾」（像穿了黃色襪子）。常棲息於潮間帶、河川、水稻田與濕地，捕食魚蝦時會靈活地用雙腳攪動水面以驚嚇並捕捉獵物。
+        </div>
+    </div>
+</div>
+</body>
+</html>

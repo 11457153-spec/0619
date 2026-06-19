@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>水生植物與挺水群落 - 高榮731埤塘資料庫</title>
+    <style>
+        /* 圖片集網格排版 */
+        .plant-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .plant-card {
+            background: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .plant-card:hover {
+            transform: translateY(-3px);
+        }
+
+        /* 讓超連結範圍覆蓋整個卡片，並移除預設底線 */
+        .plant-link {
+            text-decoration: none;
+            color: #333;
+            display: block;
+        }
+
+        .plant-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .plant-name {
+            padding: 0.8rem;
+            font-weight: bold;
+            background: #fff;
+            margin: 0;
+            border-top: 1px solid #eee;
+        }
+
+        /* Pure CSS Overlay 彈出層樣式 */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            
+            /* 預設隱藏並帶有淡入效果 */
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        /* 當 URL hash 匹配到對應的 ID 時顯示 Overlay */
+        .overlay:target {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .overlay-content {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-align: left;
+        }
+
+        .overlay-content img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .overlay-content h3 {
+            margin-top: 0;
+            color: #2e5a44;
+            font-size: 1.5rem;
+        }
+
+        .overlay-content p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* 關閉按鈕 (X) */
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            text-decoration: none;
+            color: #999;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1><a href="index.html" style="color: white; text-decoration: none;">高榮731埤塘資料庫</a></h1>
+</header>
+<main>
+    <div class="content-box">
+        <a href="index.html" style="display: inline-block; margin-bottom: 1.5rem; color: #2e5a44; text-decoration: none; font-weight: bold;">← 返回首頁</a>
+        <div class="overlay-header" style="margin-right: 0;">
+            <h2>🌱 水生植物與挺水群落</h2>
+            <span class="overlay-author">編輯者：蔡益豪</span>
+        </div>
+        <div class="overlay-body">
+            <p>731埤塘內最珍貴的在於大面積的挺水植物床，包含野慈姑、李氏禾、香蒲與雙穗雀稗等。這些植物繁茂的根系與枝葉橫跨水陸交界，是台北赤蛙平時覓食、產卵以及躲避天敵的最核心依賴棲地。</p>
+            
+            <p style="font-size: 0.9rem; color: #666; font-style: italic; margin-top: 1.5rem;">💡 點擊下方植物圖片可查看詳細介紹：</p>
+            
+            <div class="plant-gallery">
+                <div class="plant-card">
+                    <a href="#plant-sagittaria" class="plant-link">
+                        <img src="9999.jpg" alt="野慈姑">
+                        <p class="plant-name">野慈姑</p>
+                    </a>
+                </div>
+
+                <div class="plant-card">
+                    <a href="#plant-leersia" class="plant-link">
+                        <img src="9997.jpg" alt="李氏禾">
+                        <p class="plant-name">李氏禾</p>
+                    </a>
+                </div>
+
+                <div class="plant-card">
+                    <a href="#plant-typha" class="plant-link">
+                        <img src="9653.jpg" alt="香蒲">
+                        <p class="plant-name">香蒲</p>
+                    </a>
+                </div>
+
+                <div class="plant-card">
+                    <a href="#plant-paspalum" class="plant-link">
+                        <img src="9335.webp" alt="雙穗雀稗">
+                        <p class="plant-name">雙穗雀稗</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="plant-sagittaria" class="overlay">
+        <div class="overlay-content">
+            <a href="#" class="close-btn">&times;</a>
+            <h3>野慈姑 (Sagittaria trifolia)</h3>
+            <img src="9999.jpg" alt="野慈姑大圖">
+            <p><strong>簡介：</strong>澤瀉科慈姑屬的多年生挺水植物。具有典型的箭形葉，開白色小花。其發達的地下匍匐莖與葉片交織，為台北赤蛙提供了極佳的隱蔽與攀爬空間。</p>
+        </div>
+    </div>
+
+    <div id="plant-leersia" class="overlay">
+        <div class="overlay-content">
+            <a href="#" class="close-btn">&times;</a>
+            <h3>李氏禾 (Leersia hexandra)</h3>
+            <img src="9997.jpg" alt="李氏禾大圖">
+            <p><strong>簡介：</strong>禾本科假稻屬植物，是濕地常見的多年生草本植物。其莖稈匍匐蔓延，在水面上常形成厚實的草毯，是台北赤蛙最喜歡產卵與夜間鳴叫的微棲地之一。</p>
+        </div>
+    </div>
+
+    <div id="plant-typha" class="overlay">
+        <div class="overlay-content">
+            <a href="#" class="close-btn">&times;</a>
+            <h3>香蒲 (Typha orientalis)</h3>
+            <img src="9653.jpg" alt="香蒲大圖">
+            <p><strong>簡介：</strong>香蒲科多年生草本挺水植物，因其花序長得像蠟燭或香腸而聞名（俗稱水蠟燭）。高大茂密的群落能有效阻擋強風與掠食者，是埤塘生態系中重要的物理屏障。</p>
+        </div>
+    </div>
+
+    <div id="plant-paspalum" class="overlay">
+        <div class="overlay-content">
+            <a href="#" class="close-btn">&times;</a>
+            <h3>雙穗雀稗 (Paspalum paspalodes)</h3>
+            <img src="9335.webp" alt="雙穗雀稗大圖">
+            <p><strong>簡介：</strong>禾本科雀稗屬植物，適應力極強，常在水陸交界處形成大面積的挺水草甸。繁茂的根系不僅能淨化水質，也孕育了豐富的水生昆蟲，為台北赤蛙提供充足的食物來源。</p>
+        </div>
+    </div>
+
+</main>
+<footer>
+    <p>&copy; 2026 高榮731埤塘資料庫. 保留所有權利。</p>
+</footer>
+</body>
+</html>

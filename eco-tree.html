@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>埤塘周邊與防風林木 - 高榮731埤塘資料庫</title>
+    <style>
+        /* ==========================================
+           這裡新增 Overlay 的 CSS 樣式
+           ========================================== */
+        
+        /* 1. 基礎圖卡改為可點擊的指針狀態 */
+        .gallery-item {
+            border: 1px solid #ddd; 
+            padding: 10px; 
+            border-radius: 8px; 
+            background: #fff;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .gallery-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* 2. 預設隱藏的 Overlay 彈出層 */
+        .overlay-card {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        /* 3. 當 URL anchor 觸發時顯示對應的 Overlay (利用 :target 實現無 JS 彈出) */
+        .overlay-card:target {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* 4. Overlay 內部的白底視窗 */
+        .overlay-content {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        /* 5. 關閉按鈕 */
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            color: #999;
+            text-decoration: none;
+            line-height: 1;
+        }
+        .close-btn:hover {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1><a href="index.html" style="color: white; text-decoration: none;">高榮731埤塘資料庫</a></h1>
+</header>
+<main>
+    <div class="content-box">
+        <a href="index.html" style="display: inline-block; margin-bottom: 1.5rem; color: #2e5a44; text-decoration: none; font-weight: bold;">← 返回首頁</a>
+        <div class="overlay-header" style="margin-right: 0;">
+            <h2>🌳 埤塘周邊與防風林木</h2>
+            <span class="overlay-author">編輯者：蔡益豪</span>
+        </div>
+        <div class="overlay-body">
+            <p>保護區周邊保留了早期的傳統防風林、防汛土堤雜木林，主要樹種包含台灣相思樹、苦楝、榕樹以及血桐等台地常見的原生植物。這些高大林木不僅能阻擋強風減少埤塘水分蒸發，也提供鳥類與昆蟲棲息的立體空間。</p>
+            
+            <div class="image-gallery" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+                
+                <a href="#tree1" class="gallery-item" style="text-decoration: none; color: inherit;">
+                    <img src="5632.jpg" alt="台灣相思樹" style="width: 100%; height: 200px; object-fit: cover; border-radius: 4px;">
+                    <h3 style="margin: 10px 0 5px 0; color: #2e5a44;">台灣相思樹</h3>
+                    <p style="margin: 0; font-size: 0.9rem; color: #555;">台地常見的原生樹種...</p>
+                </a>
+
+                <a href="#tree2" class="gallery-item" style="text-decoration: none; color: inherit;">
+                    <img src="6324.jpg" alt="苦楝" style="width: 100%; height: 200px; object-fit: cover; border-radius: 4px;">
+                    <h3 style="margin: 10px 0 5px 0; color: #2e5a44;">苦楝</h3>
+                    <p style="margin: 0; font-size: 0.9rem; color: #555;">春季會開出淡紫色的小花...</p>
+                </a>
+
+                <a href="#tree3" class="gallery-item" style="text-decoration: none; color: inherit;">
+                    <img src="6352.jpg" alt="榕樹" style="width: 100%; height: 200px; object-fit: cover; border-radius: 4px;">
+                    <h3 style="margin: 10px 0 5px 0; color: #2e5a44;">榕樹</h3>
+                    <p style="margin: 0; font-size: 0.9rem; color: #555;">枝葉茂密且有發達的氣生根...</p>
+                </a>
+
+                <a href="#tree4" class="gallery-item" style="text-decoration: none; color: inherit;">
+                    <img src="3642.jpg" alt="血桐" style="width: 100%; height: 200px; object-fit: cover; border-radius: 4px;">
+                    <h3 style="margin: 10px 0 5px 0; color: #2e5a44;">血桐</h3>
+                    <p style="margin: 0; font-size: 0.9rem; color: #555;">常見的次生林樹種...</p>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="tree1" class="overlay-card">
+        <div class="overlay-content">
+            <a href="#!" class="close-btn">&times;</a>
+            <img src="5632.jpg" alt="台灣相思樹" style="width: 100%; max-height: 300px; object-fit: cover; border-radius: 8px;">
+            <h3 style="color: #2e5a44; margin-top: 15px;">台灣相思樹</h3>
+            <p style="color: #444; line-height: 1.6; text-align: left;">台地常見的原生樹種，根系深廣，是早期防風林與薪炭材的主要來源。</p>
+        </div>
+    </div>
+
+    <div id="tree2" class="overlay-card">
+        <div class="overlay-content">
+            <a href="#!" class="close-btn">&times;</a>
+            <img src="6324.jpg" alt="苦楝" style="width: 100%; max-height: 300px; object-fit: cover; border-radius: 8px;">
+            <h3 style="color: #2e5a44; margin-top: 15px;">苦楝</h3>
+            <p style="color: #444; line-height: 1.6; text-align: left;">春季會開出淡紫色的小花，具備耐旱、耐風與抗污染的特性。</p>
+        </div>
+    </div>
+
+    <div id="tree3" class="overlay-card">
+        <div class="overlay-content">
+            <a href="#!" class="close-btn">&times;</a>
+            <img src="6352.jpg" alt="榕樹" style="width: 100%; max-height: 300px; object-fit: cover; border-radius: 8px;">
+            <h3 style="color: #2e5a44; margin-top: 15px;">榕樹</h3>
+            <p style="color: #444; line-height: 1.6; text-align: left;">枝葉茂密且有發達的氣生根，能提供鳥類及昆蟲極佳的棲息與覓食空間。</p>
+        </div>
+    </div>
+
+    <div id="tree4" class="overlay-card">
+        <div class="overlay-content">
+            <a href="#!" class="close-btn">&times;</a>
+            <img src="3642.jpg" alt="血桐" style="width: 100%; max-height: 300px; object-fit: cover; border-radius: 8px;">
+            <h3 style="color: #2e5a44; margin-top: 15px;">血桐</h3>
+            <p style="color: #444; line-height: 1.6; text-align: left;">常見的次生林樹種，葉片呈盾形，因樹幹受傷流出的汁液氧化後呈紅色而得名。</p>
+        </div>
+    </div>
+
+</main>
+<footer>
+    <p>&copy; 2026 高榮731埤塘資料庫. 保留所有權利。</p>
+</footer>
+</body>
+</html>

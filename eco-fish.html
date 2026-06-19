@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>魚類群落 - 高榮731埤塘資料庫</title>
+    <style>
+        /* 魚類圖鑑網格佈局 */
+        .fish-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* 卡片主體 */
+        .fish-card {
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative; 
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* 滑鼠懸停時卡片整體微幅浮起 */
+        .fish-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* 圖片容器 */
+        .fish-img-container {
+            width: 100%;
+            height: 220px; 
+            overflow: hidden;
+            border-radius: 8px;
+            /* 【修正】增加一個溫和的淺灰色背景，當圖片完整縮放（contain）產生留白時，呈現圖鑑般的質感 */
+            background-color: #f1f5f9; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fish-card img {
+            /* 【核心修正】改為 contain，確保圖片上下左右都不會被任何外框、邊緣裁切或遮擋，完美呈現全貌 */
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            display: block;
+            transition: transform 0.5s ease;
+            /* 【修正】加上內襯 padding，避免去背圖的魚頭直接撞到圖片容器的邊緣 */
+            padding: 0.5rem;
+        }
+
+        /* 滑鼠懸停時圖片放大效果 */
+        .fish-card:hover img {
+            transform: scale(1.04);
+        }
+
+        /* 保留並優化：解說文字區塊絕對定位 Overlay 遮罩 */
+        .fish-info {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            right: 1rem;
+            max-height: calc(100% - 2rem);
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.96); 
+            border-radius: 8px; 
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.08);
+            border-top: 1px solid #edf2f7;
+            
+            /* 動態效果：預設向下平移並隱藏 */
+            transform: translateY(calc(100% + 1rem));
+            transition: transform 0.4s ease-in-out;
+            overflow-y: auto; 
+        }
+
+        /* 當滑鼠懸停在卡片上時，將文字區塊滑動回原位 */
+        .fish-card:hover .fish-info {
+            transform: translateY(0);
+        }
+
+        .fish-info h3 {
+            margin: 0 0 0.6rem 0;
+            color: #2e5a44;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #2ecc71;
+            padding-bottom: 0.3rem;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .fish-info p {
+            margin: 0 0 0.5rem 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #475569;
+        }
+
+        .fish-info p strong {
+            color: #1e293b;
+        }
+
+        .fish-info p:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1><a href="index.html" style="color: white; text-decoration: none;">高榮731埤塘資料庫</a></h1>
+</header>
+<main>
+    <div class="content-box">
+        <a href="index.html" style="display: inline-block; margin-bottom: 1.5rem; color: #2e5a44; text-decoration: none; font-weight: bold;">← 返回首頁</a>
+        <div class="overlay-header" style="margin-right: 0; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #2e5a44; padding-bottom: 0.5rem;">
+            <h2 style="margin: 0;">🐟 魚類群落</h2>
+            <span class="overlay-author" style="color: #666;">編輯者：蔡益豪</span>
+        </div>
+        
+        <div class="overlay-body" style="margin-top: 1.5rem;">
+            <p style="line-height: 1.7; color: #333;">過去原生魚類有蓋斑鬥魚、七星鱧等原生種。近年由於外來種吳郭魚、線鱧（泰國鱧）的入侵與野放，原生物種生存空間受到嚴重限縮，目前持續透過定期清池來控制外來魚類數量。</p>
+            
+            <div class="fish-gallery">
+                
+                <div class="fish-card">
+                    <div class="fish-img-container">
+                        <img src="7272.jpg" alt="原生蓋斑鬥魚">
+                    </div>
+                    <div class="fish-info">
+                        <h3>蓋斑鬥魚</h3>
+                        <p><strong>學名：</strong><em>Macropodus opercularis</em></p>
+                        <p><strong>簡介：</strong>臺灣原生特有亞種，具有迷路器官可直接呼吸空氣。因環境污染與開發曾瀕臨絕滅，近年在各界努力下復育有成，是埤塘生態平衡的重要指標。</p>
+                    </div>
+                </div>
+
+                <div class="fish-card">
+                    <div class="fish-img-container">
+                        <img src="2727.jpg" alt="原生七星鱧">
+                    </div>
+                    <div class="fish-info">
+                        <h3>七星鱧</h3>
+                        <p><strong>學名：</strong><em>Channa asiatica</em></p>
+                        <p><strong>簡介：</strong>俗稱七星魚、山斑魚，為臺灣本土原生鱧科魚類。頭部似蛇紋，身體後半部有星點斑紋。具備強大的生命力與掠食性，但目前棲地受外來種泰國鱧嚴重威脅。</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>
+<footer style="margin-top: 3rem; text-align: center; color: #666; font-size: 0.9rem;">
+    <p>&copy; 2026 高榮731埤塘資料庫. 保留所有權利。</p>
+</footer>
+</body>
+</html>
